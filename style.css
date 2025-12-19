@@ -1,0 +1,729 @@
+/* =========================================
+   PARHAN DOODLE UI SYSTEM - MASTER FILE
+   Version: 1.0 (Stable)
+   Author: Pak Ketua HIMA
+   ========================================= */
+
+/* --- 1. SETUP & VARIABLES --- */
+@import url('https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap');
+
+:root {
+    --bg-cream: #FFF5E1;
+    --paper-white: #FFFFFF;
+    --ink-black: #2D2D2D;
+    --highlight-teal: #40E0D0;
+    --accent-pink: #FF6B6B;
+    --alert-yellow: #FFD700;
+    --success-green: #90EE90;
+    --border-width: 2px;
+}
+
+body {
+    background-color: var(--bg-cream);
+    font-family: 'Architects Daughter', cursive;
+    color: var(--ink-black);
+    /* Pattern Kertas */
+    background-image: radial-gradient(#d6ccc2 1px, transparent 1px);
+    background-size: 20px 20px;
+    margin: 0;
+    padding-bottom: 0;
+    overflow-x: hidden;
+}
+
+/* --- 2. ANIMATED BACKGROUND --- */
+.doodle-bg-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    20% { opacity: 0.6; }
+    80% { opacity: 0.6; }
+    100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+}
+
+.bg-shape {
+    position: absolute;
+    bottom: -100px;
+    opacity: 0;
+    animation: floatUp 15s linear infinite;
+}
+
+/* Shape Definitions */
+.shape-cross {
+    font-size: 2rem; color: rgba(45, 45, 45, 0.1); font-weight: 900; font-family: sans-serif;
+}
+.shape-cross::after { content: "x"; }
+.shape-circle {
+    width: 30px; height: 30px; border: 3px solid rgba(64, 224, 208, 0.2); border-radius: 50%;
+}
+.shape-triangle {
+    width: 0; height: 0; 
+    border-left: 15px solid transparent; border-right: 15px solid transparent;
+    border-bottom: 25px solid rgba(255, 107, 107, 0.2);
+}
+.shape-square {
+    width: 40px; height: 40px; border: 3px solid rgba(255, 215, 0, 0.2); border-radius: 5px;
+}
+
+/* --- 3. NAVBAR (STICKY PAPER) --- */
+.doodle-navbar {
+    background-color: var(--paper-white);
+    border-bottom: 3px solid var(--ink-black);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-radius: 0 0 255px 15px / 0 0 10px 255px; 
+    box-shadow: 0px 4px 0px rgba(0,0,0,0.1);
+}
+
+.nav-brand {
+    font-size: 1.8rem; font-weight: 900; text-decoration: none; color: var(--ink-black); transform: rotate(-2deg);
+}
+.nav-brand span { color: var(--accent-pink); }
+.nav-menu { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; align-items: center; }
+.nav-link { text-decoration: none; color: var(--ink-black); font-weight: bold; position: relative; padding: 5px 10px; }
+
+/* Efek Hover Nav */
+.nav-link::before {
+    content: ''; position: absolute; width: 0%; height: 10px; bottom: 5px; left: 0;
+    background-color: var(--highlight-teal); z-index: -1; transition: width 0.3s ease;
+    border-radius: 4px; opacity: 0.6; transform: skewX(-10deg);
+}
+.nav-link:hover::before { width: 100%; }
+
+/* --- 4. TYPOGRAPHY --- */
+.page-title {
+    font-weight: 900; font-size: 2.5rem; text-align: center; margin: 40px 0;
+    text-shadow: 3px 3px 0px var(--paper-white); position: relative; display: inline-block;
+}
+.page-title::after {
+    content: ""; display: block; width: 100%; height: 12px; background-color: var(--accent-pink);
+    border-radius: 6px; margin-top: -12px; z-index: -1; transform: rotate(-1deg); opacity: 0.8;
+}
+
+/* --- 5. COMPONENT: BUTTONS --- */
+.doodle-btn {
+    background-color: var(--ink-black); color: var(--paper-white); font-weight: bold;
+    border: var(--border-width) solid var(--ink-black); border-radius: 50px;
+    padding: 12px 30px; text-decoration: none; display: inline-block;
+    transition: all 0.2s; box-shadow: 4px 4px 0px rgba(0,0,0,0.2); cursor: pointer;
+}
+.doodle-btn:hover {
+    background-color: var(--paper-white); color: var(--ink-black);
+    transform: translate(-2px, -2px); box-shadow: 6px 6px 0px var(--ink-black);
+}
+.doodle-btn-primary { background-color: var(--highlight-teal); color: var(--ink-black); }
+.doodle-btn-primary:hover { background-color: #25dcd8; }
+
+/* --- 6. COMPONENT: INPUTS --- */
+.doodle-input {
+    width: 100%; padding: 12px 20px;
+    border: var(--border-width) solid var(--ink-black);
+    border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px; /* Wonky Radius */
+    font-family: inherit; background: var(--paper-white); transition: all 0.2s; box-sizing: border-box;
+}
+.doodle-input:focus {
+    outline: none; border-color: var(--highlight-teal);
+    box-shadow: 4px 4px 0px rgba(64, 224, 208, 0.4); transform: scale(1.01);
+}
+
+/* --- 7. COMPONENT: CARDS --- */
+/* A. Wonky Card (Info/Dashboard) */
+.doodle-card-wonky {
+    background-color: var(--paper-white); border: var(--border-width) solid var(--ink-black);
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    padding: 25px; box-shadow: 6px 6px 0px var(--ink-black); transition: transform 0.2s;
+}
+.doodle-card-wonky:hover { transform: translate(-3px, -3px) rotate(0.5deg); box-shadow: 10px 10px 0px var(--ink-black); }
+
+/* B. Menu Card (Grid/Image) */
+.doodle-card-menu {
+    background-color: var(--paper-white); border: var(--border-width) solid var(--ink-black);
+    border-radius: 15px; box-shadow: 6px 6px 0px var(--ink-black);
+    transition: all 0.2s ease; height: 100%; overflow: hidden; display: flex; flex-direction: column;
+}
+.doodle-card-menu:hover { transform: translate(-2px, -2px); box-shadow: 9px 9px 0px var(--ink-black); }
+.doodle-menu-img { width: 100%; height: 200px; object-fit: cover; border-bottom: 2px solid var(--ink-black); }
+.doodle-menu-body { padding: 15px; flex-grow: 1; }
+.doodle-menu-footer { padding: 15px; background-color: #f8f9fa; border-top: 2px solid var(--ink-black); }
+
+/* C. Polaroid */
+.doodle-polaroid {
+    background: var(--paper-white); border: var(--border-width) solid var(--ink-black);
+    border-radius: 4px 4px 4px 25px; padding: 15px 15px 40px 15px;
+    box-shadow: 6px 6px 0px var(--ink-black); transform: rotate(-2deg);
+    transition: all 0.3s; text-align: center; max-width: 250px; margin: 0 auto;
+}
+.doodle-polaroid img { width: 100%; border: 2px solid var(--ink-black); border-radius: 4px; }
+.doodle-polaroid:hover { transform: rotate(2deg) scale(1.05); box-shadow: 8px 8px 0px var(--highlight-teal); }
+
+/* --- 8. COMPONENT: RECEIPT (NOTA) --- */
+.doodle-receipt {
+    background-color: var(--paper-white); border: var(--border-width) solid var(--ink-black);
+    max-width: 400px; margin: 0 auto; padding: 40px 30px; position: relative;
+    transform: rotate(-1deg); box-shadow: 8px 8px 0px var(--ink-black);
+}
+.washi-tape {
+    width: 150px; height: 35px; background-color: var(--accent-pink); opacity: 0.9;
+    position: absolute; top: -15px; left: 50%; transform: translateX(-50%) rotate(2deg);
+    box-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+}
+.scribble-line {
+    border-bottom: 3px dashed var(--ink-black); margin: 20px 0; opacity: 0.6; transform: rotate(0.5deg);
+}
+
+/* --- 9. UTILITIES --- */
+.doodle-badge {
+    background: var(--accent-pink); color: white; border: 2px solid var(--ink-black);
+    padding: 3px 10px; border-radius: 6px; font-size: 0.8rem; transform: rotate(3deg); display: inline-block;
+}
+.highlight-text {
+    background-color: var(--highlight-teal); padding: 0 6px; border-radius: 4px;
+    display: inline-block; transform: rotate(-1deg);
+}
+
+/* --- 10. FOOTER --- */
+.doodle-footer {
+    background-color: var(--ink-black); color: var(--bg-cream); padding: 50px 20px 20px;
+    margin-top: 80px; position: relative; text-align: center; border-top: 4px solid var(--ink-black);
+}
+.doodle-footer::before {
+    content: ""; position: absolute; top: -20px; left: 0; width: 100%; height: 20px;
+    background-color: transparent; background-size: 40px 40px;
+    background-image: radial-gradient(circle at 20px 0, transparent 20px, var(--ink-black) 21px);
+    background-repeat: repeat-x;
+}
+.footer-links a { color: var(--highlight-teal); margin: 0 10px; text-decoration: none; font-weight: bold; }
+.footer-links a:hover { color: var(--accent-pink); text-decoration: underline; text-decoration-style: wavy; }
+
+
+/* =========================================
+   ADDITIONAL COMPONENTS (TABLE, FORM, CAROUSEL)
+   ========================================= */
+
+/* --- A. DOODLE TABLE --- */
+.doodle-table-wrapper {
+    background: var(--paper-white);
+    padding: 15px;
+    border: var(--border-width) solid var(--ink-black);
+    /* Efek kertas sobek di pinggir */
+    border-radius: 5px 25px 5px 25px / 25px 5px 25px 5px; 
+    box-shadow: 6px 6px 0px var(--ink-black);
+    overflow-x: auto; /* Biar scroll kalau di HP */
+}
+
+.doodle-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: left;
+}
+
+.doodle-table th {
+    background-color: var(--ink-black);
+    color: var(--paper-white);
+    padding: 15px;
+    font-size: 1.1rem;
+    border-bottom: 3px solid var(--ink-black);
+    /* Radius aneh di header */
+    first-child { border-radius: 10px 0 0 0; }
+    last-child { border-radius: 0 10px 0 0; }
+}
+
+.doodle-table td {
+    padding: 12px 15px;
+    border-bottom: 2px dashed #ccc; /* Garis putus-putus antar baris */
+    font-weight: bold;
+}
+
+.doodle-table tr:last-child td {
+    border-bottom: none;
+}
+
+.doodle-table tr:hover td {
+    background-color: rgba(255, 215, 0, 0.2); /* Highlight kuning pas di-hover */
+}
+
+/* --- B. DOODLE CAROUSEL (Bingkai Slider) --- */
+.doodle-carousel-frame {
+    border: 3px solid var(--ink-black);
+    border-radius: 15px 15px 15px 15px / 255px 15px 225px 15px;
+    padding: 10px;
+    background: var(--paper-white);
+    box-shadow: 8px 8px 0px var(--ink-black);
+    position: relative;
+    transform: rotate(1deg);
+}
+
+.doodle-carousel-frame img {
+    border-radius: 10px;
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border: 2px solid var(--ink-black);
+}
+
+/* Custom Dots Carousel biar gak kaku */
+.carousel-indicators [data-bs-target] {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--ink-black);
+    background-color: var(--paper-white);
+    opacity: 1;
+}
+.carousel-indicators .active {
+    background-color: var(--accent-pink);
+    transform: scale(1.2);
+}
+
+/* --- C. ADVANCED FORM ELEMENTS --- */
+/* Custom Select (Dropdown) */
+.doodle-select {
+    width: 100%;
+    padding: 12px 20px;
+    border: var(--border-width) solid var(--ink-black);
+    border-radius: 15px;
+    background-color: var(--paper-white);
+    font-family: inherit;
+    cursor: pointer;
+    appearance: none; /* Hilangkan panah default browser */
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 15px;
+}
+
+/* Checkbox & Radio Custom Wrapper */
+.doodle-check-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.doodle-check-input {
+    appearance: none;
+    width: 25px;
+    height: 25px;
+    border: 2px solid var(--ink-black);
+    background: var(--paper-white);
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s;
+}
+
+/* Style buat Checkbox (Kotak) */
+.doodle-check-input[type="checkbox"] {
+    border-radius: 5px;
+}
+.doodle-check-input[type="checkbox"]:checked {
+    background-color: var(--highlight-teal);
+    transform: rotate(-10deg);
+}
+.doodle-check-input[type="checkbox"]:checked::after {
+    content: '✔';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.2rem;
+    color: var(--ink-black);
+}
+
+/* Style buat Radio (Bulat) */
+.doodle-check-input[type="radio"] {
+    border-radius: 50%;
+}
+.doodle-check-input[type="radio"]:checked {
+    background-color: var(--accent-pink);
+}
+
+/* Textarea */
+textarea.doodle-input {
+    border-radius: 15px; /* Radius beda dikit buat textarea */
+    resize: vertical;
+}
+
+/* File Input Wrapper */
+.doodle-file-upload {
+    position: relative;
+    border: 2px dashed var(--ink-black);
+    padding: 30px;
+    text-align: center;
+    background: #f8f9fa;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.doodle-file-upload:hover {
+    background: #e9ecef;
+    border-color: var(--highlight-teal);
+}
+
+/* --- D. SEARCH & FILTER COMPONENTS --- */
+
+/* Search Wrapper (Biar tombol search nempel di dalem input) */
+.doodle-search-box {
+    position: relative;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.doodle-search-input {
+    width: 100%;
+    padding: 15px 60px 15px 25px; /* Padding kanan gede buat tombol */
+    border: 3px solid var(--ink-black);
+    border-radius: 50px; /* Lonjong banget */
+    font-size: 1.1rem;
+    font-family: 'Architects Daughter', cursive;
+    background: var(--paper-white);
+    box-shadow: 4px 4px 0px rgba(0,0,0,0.1);
+    outline: none;
+    transition: all 0.2s;
+}
+
+.doodle-search-input:focus {
+    box-shadow: 6px 6px 0px var(--highlight-teal);
+    transform: scale(1.02);
+}
+
+.doodle-search-btn {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    bottom: 8px;
+    background: var(--accent-pink);
+    border: 2px solid var(--ink-black);
+    border-radius: 50%;
+    width: 45px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: all 0.2s;
+}
+
+.doodle-search-btn:hover {
+    transform: rotate(15deg) scale(1.1);
+    background: var(--highlight-teal);
+}
+
+/* Filter Chips (Tombol Kategori) */
+.doodle-filter-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.filter-chip {
+    padding: 8px 20px;
+    border: 2px solid var(--ink-black);
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    background: var(--paper-white);
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+}
+
+.filter-chip:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0px var(--ink-black);
+    background: #f0f0f0;
+}
+
+/* State Aktif (Kayak distabilo) */
+.filter-chip.active {
+    background: var(--highlight-teal);
+    color: var(--ink-black);
+    box-shadow: 4px 4px 0px var(--ink-black);
+    transform: rotate(-2deg);
+}
+
+/* =========================================
+    ADVANCED COMPONENTS (MODAL, ALERT, TIMELINE)
+   ========================================= */
+
+/* --- E. ALERT / TOAST (STICKY NOTE STYLE) --- */
+.doodle-alert {
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border: 2px solid var(--ink-black);
+    position: relative;
+    font-weight: bold;
+    box-shadow: 4px 4px 0px rgba(0,0,0,0.1);
+    /* Efek selotip di tengah atas */
+}
+
+.doodle-alert::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 60px;
+    height: 20px;
+    background-color: rgba(255,255,255,0.4);
+    border: 1px solid rgba(0,0,0,0.1);
+    box-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.alert-success { background-color: var(--success-green); transform: rotate(-1deg); }
+.alert-danger { background-color: var(--accent-pink); color: white; transform: rotate(1deg); }
+.alert-warning { background-color: var(--alert-yellow); transform: rotate(-0.5deg); }
+
+/* Tombol close di alert */
+.alert-close {
+    float: right;
+    cursor: pointer;
+    font-weight: 900;
+    margin-left: 10px;
+    opacity: 0.7;
+}
+.alert-close:hover { opacity: 1; }
+
+/* --- F. MODAL (POPUP) --- */
+.doodle-modal-backdrop {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(45, 45, 45, 0.5); /* Gelap transparan */
+    backdrop-filter: blur(2px); /* Blur belakangnya */
+    z-index: 9999;
+    display: none; /* Hidden by default */
+    align-items: center;
+    justify-content: center;
+}
+
+.doodle-modal-content {
+    background: var(--paper-white);
+    width: 90%;
+    max-width: 500px;
+    padding: 30px;
+    border: 3px solid var(--ink-black);
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; /* Wonky */
+    box-shadow: 10px 10px 0px var(--ink-black);
+    position: relative;
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    from { transform: scale(0.5) rotate(-10deg); opacity: 0; }
+    to { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* --- G. TIMELINE (VERTICAL) --- */
+.doodle-timeline {
+    position: relative;
+    padding-left: 30px;
+    border-left: 3px dashed var(--ink-black); /* Garis putus-putus vertikal */
+    margin-left: 10px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+/* Titik bulat di garis */
+.timeline-dot {
+    position: absolute;
+    left: -38px; /* Mengatur posisi titik pas di garis */
+    top: 0;
+    width: 16px;
+    height: 16px;
+    background: var(--paper-white);
+    border: 3px solid var(--ink-black);
+    border-radius: 50%;
+}
+
+.timeline-item.active .timeline-dot {
+    background: var(--highlight-teal);
+    transform: scale(1.3);
+}
+
+/* --- H. LOADER (SPINNER) --- */
+.doodle-spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(0, 0, 0, 0.1);
+    border-left-color: var(--highlight-teal);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    /* Bikin garisnya kasar kayak spidol */
+    border-style: dashed; 
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* =========================================
+    SIDEBAR & DASHBOARD LAYOUT
+   ========================================= */
+
+/* --- I. SIDEBAR (VERTICAL MENU) --- */
+.doodle-sidebar {
+    width: 260px;
+    height: 100vh;
+    background-color: var(--paper-white);
+    border-right: 3px solid var(--ink-black);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1050;
+    padding: 20px;
+    overflow-y: auto;
+    transition: transform 0.3s ease;
+    /* Pattern garis buku tulis di background sidebar */
+    background-image: repeating-linear-gradient(transparent, transparent 29px, rgba(0,0,0,0.05) 30px);
+}
+
+/* Brand di Sidebar */
+.sidebar-brand {
+    font-size: 1.8rem;
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 40px;
+    display: block;
+    text-decoration: none;
+    color: var(--ink-black);
+    transform: rotate(-2deg);
+}
+
+/* Menu Item Wrapper */
+.sidebar-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-item {
+    margin-bottom: 15px;
+}
+
+.sidebar-link {
+    display: block;
+    padding: 12px 20px;
+    text-decoration: none;
+    color: var(--ink-black);
+    font-weight: bold;
+    border: 2px solid transparent; /* Invisible border */
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    transition: all 0.2s;
+}
+
+/* Hover Effect */
+.sidebar-link:hover {
+    background-color: rgba(255, 215, 0, 0.2); /* Kuning transparan */
+    border-color: var(--ink-black);
+    transform: translateX(5px);
+}
+
+/* Active State (Halaman yang lagi dibuka) */
+.sidebar-link.active {
+    background-color: var(--highlight-teal);
+    border: 2px solid var(--ink-black);
+    box-shadow: 4px 4px 0px var(--ink-black);
+    transform: translateX(5px) rotate(-1deg);
+}
+
+/* Sub-menu title */
+.sidebar-header {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: #888;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* --- J. MAIN CONTENT WRAPPER --- */
+/* Geser konten ke kanan biar gak ketutup sidebar */
+.main-content {
+    margin-left: 260px; /* Sesuai lebar sidebar */
+    padding: 30px;
+    min-height: 100vh;
+    transition: margin-left 0.3s ease;
+}
+
+/* Toggle Button (Buat HP) */
+.sidebar-toggle {
+    display: none; /* Hidden di desktop */
+    font-size: 1.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* Responsive: Kalo di HP, Sidebar sembunyi */
+@media (max-width: 768px) {
+    .doodle-sidebar {
+        transform: translateX(-100%); /* Geser ke kiri layar */
+    }
+    .main-content {
+        margin-left: 0;
+    }
+    .sidebar-toggle {
+        display: inline-block; /* Munculin tombol di HP */
+    }
+    /* Class buat nampilin sidebar pas tombol diklik */
+    .doodle-sidebar.show {
+        transform: translateX(0);
+        box-shadow: 100px 0px 0px rgba(0,0,0,0.5); /* Shadow backdrop kasar */
+    }
+}
+
+/* --- K. BREADCRUMBS (Remahan Roti) --- */
+.doodle-breadcrumb {
+    display: flex;
+    list-style: none;
+    padding: 10px 20px;
+    border: 2px dashed var(--ink-black);
+    border-radius: 50px;
+    background: rgba(255,255,255,0.5);
+    width: fit-content;
+    margin-bottom: 30px;
+}
+
+.doodle-breadcrumb li + li::before {
+    content: "→";
+    margin: 0 10px;
+    color: var(--accent-pink);
+    font-weight: bold;
+}
+
+.doodle-breadcrumb a {
+    text-decoration: none;
+    color: var(--ink-black);
+}
+.doodle-breadcrumb a:hover { text-decoration: underline; }
+
+/* --- L. 404 PAGE (HALAMAN NYASAR) --- */
+.page-404 {
+    text-align: center;
+    padding: 100px 20px;
+}
+.text-404 {
+    font-size: 8rem;
+    font-weight: 900;
+    color: var(--accent-pink);
+    text-shadow: 6px 6px 0px var(--ink-black);
+    line-height: 1;
+}

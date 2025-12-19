@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pernak Pernik Lucu</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="doodle-navbar">
+        <a href="index.html" class="nav-brand">Doodle<span>Kit</span></a>
+        <ul class="nav-menu">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="components.html" class="nav-link">Komponen</a></li>
+            <li><a href="#" class="nav-link active">Hiasan ✨</a></li>
+        </ul>
+    </nav>
+
+    <div class="container my-5" style="max-width: 900px;">
+
+        <section class="mb-5 text-center">
+            <h1 class="page-title">Pencarian & Filter</h1>
+            
+            <div class="doodle-search-box">
+                <input type="text" class="doodle-search-input" placeholder="Cari kenangan mantan...">
+                <button class="doodle-search-btn">🔍</button>
+            </div>
+
+            <div class="doodle-filter-container">
+                <div class="filter-chip active">Semua</div>
+                <div class="filter-chip">Makanan 🍔</div>
+                <div class="filter-chip">Minuman 🥤</div>
+                <div class="filter-chip">Dessert 🍰</div>
+                <div class="filter-chip">Promo 🔥</div>
+            </div>
+        </section>
+
+        <hr class="scribble-line my-5">
+
+        <section class="mb-5">
+            <div class="text-center mb-4">
+                <h2 class="mb-2">✨ Hiasan Animasi (Rough Notation)</h2>
+                <p>Coba refresh halaman buat liat animasinya jalan lagi!</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="doodle-card-wonky h-100 d-flex flex-column justify-content-center align-items-center">
+                        <h3>Highlight Stabilo</h3>
+                        <p class="fs-4">
+                            Aku suka banget sama <span id="rn-highlight">Kucing Chibi</span>.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="doodle-card-wonky h-100 d-flex flex-column justify-content-center align-items-center">
+                        <h3>Lingkari & Kotaki</h3>
+                        <p class="fs-4">
+                            Tolong lingkari angka <span id="rn-circle" class="fw-bold">100</span> ini.
+                        </p>
+                        <p class="fs-4 mt-2">
+                            Dan kotaki <span id="rn-box">Kata Penting</span> ini.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-12">
+                    <div class="doodle-receipt text-center">
+                        <h3>To-Do List Hari Ini:</h3>
+                        <ul style="list-style: none; padding: 0; font-size: 1.2rem;">
+                            <li class="mb-2"><span id="rn-strike">Bangun Siang</span> (Udah dilakuin)</li>
+                            <li class="mb-2">Ngerjain <span id="rn-underline">Projek HRIS</span> (Lagi OTW)</li>
+                            <li>Beli Seblak (Wajib!)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="scribble-line my-5">
+
+        <section class="mb-5 text-center">
+            <h2>🎉 Tombol Hore (Klik Aku!)</h2>
+            <p>Pake library <code>canvas-confetti</code> biar meriah.</p>
+            
+            <div class="doodle-card-wonky mt-4 p-5" style="background: #fff0f5;">
+                <button class="doodle-btn" onclick="fireConfetti()" style="font-size: 1.5rem; transform: scale(1.2);">
+                    🎊 Rayakan Kelulusan! 🎊
+                </button>
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="doodle-footer">
+        <h3>Doodle UI Kit</h3>
+        <p>Created by Pak Ketua.</p>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="components.html">Komponen</a>
+            <a href="pernak-pernik.html" style="color:var(--paper-white);">Pernak Pernik</a>
+            <a href="komponen-lanjutan.html">komponen-lanjutan</a>
+            <a href="layout-dashboard.html">layout-dashboard</a>
+            <a href="nyasar.html">Nyasaar ini mah..</a>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { annotate, annotationGroup } from 'https://unpkg.com/rough-notation?module';
+
+        // Fungsi Helper biar gampang makenya
+        const n = (selector, type, color) => {
+            const e = document.querySelector(selector);
+            return annotate(e, { type: type, color: color, padding: 5, multiline: true });
+        };
+
+        // Definisi Animasi
+        const a1 = n('#rn-highlight', 'highlight', '#ffd54f'); // Warna Kuning
+        const a2 = n('#rn-circle', 'circle', '#ff6b6b');      // Warna Merah
+        const a3 = n('#rn-box', 'box', '#40e0d0');            // Warna Teal
+        const a4 = n('#rn-strike', 'strike-through', 'black');// Coret Hitam
+        const a5 = n('#rn-underline', 'underline', '#ff6b6b');// Garis Bawah Pink
+
+        // Jalankan semua animasi barengan pas loading
+        const ag = annotationGroup([a1, a2, a3, a4, a5]);
+        ag.show();
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        function fireConfetti() {
+            var count = 200;
+            var defaults = {
+                origin: { y: 0.7 }
+            };
+
+            function fire(particleRatio, opts) {
+                confetti(Object.assign({}, defaults, opts, {
+                    particleCount: Math.floor(count * particleRatio)
+                }));
+            }
+
+            fire(0.25, { spread: 26, startVelocity: 55, });
+            fire(0.2, { spread: 60, });
+            fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8 });
+            fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 });
+            fire(0.1, { spread: 120, startVelocity: 45, });
+        }
+        
+        // Bonus: Script buat Filter Chip biar bisa diklik
+        const chips = document.querySelectorAll('.filter-chip');
+        chips.forEach(chip => {
+            chip.addEventListener('click', function() {
+                // Hapus class active dari semua chip
+                chips.forEach(c => c.classList.remove('active'));
+                // Tambah class active ke chip yang diklik
+                this.classList.add('active');
+            });
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Komponen Lengkap - Doodle Kit</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <div class="doodle-bg-container">
+        <div class="bg-shape shape-triangle" style="left: 10%; animation-duration: 25s;"></div>
+        <div class="bg-shape shape-circle" style="left: 80%; animation-duration: 20s;"></div>
+    </div>
+
+    <nav class="doodle-navbar">
+        <a href="index.html" class="nav-brand">Doodle<span>Kit</span></a>
+        <ul class="nav-menu">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="#" class="nav-link active">Components</a></li>
+        </ul>
+    </nav>
+
+    <div class="container my-5" style="max-width: 900px;">
+        
+        <div class="text-center mb-5">
+            <h1 class="page-title">Gudang Komponen</h1>
+            <p>Kumpulan elemen UI lengkap buat proyek Pak Ketua.</p>
+        </div>
+
+        <section class="mb-5">
+            <h2 class="mb-4">1. Doodle Carousel</h2>
+            
+            <div class="doodle-carousel-frame">
+                <div id="doodleCarousel" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#doodleCarousel" data-bs-slide-to="0" class="active"></button>
+                        <button type="button" data-bs-target="#doodleCarousel" data-bs-slide-to="1"></button>
+                        <button type="button" data-bs-target="#doodleCarousel" data-bs-slide-to="2"></button>
+                    </div>
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <img src="https://placehold.co/800x400/FF6B6B/black?text=Kegiatan+HIMA+1" class="d-block w-100" alt="...">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://placehold.co/800x400/40E0D0/black?text=Rapat+Proker" class="d-block w-100" alt="...">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://placehold.co/800x400/FFD700/black?text=Makrab+2025" class="d-block w-100" alt="...">
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#doodleCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true" style="filter: invert(1);"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#doodleCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true" style="filter: invert(1);"></span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <hr class="scribble-line my-5">
+
+        <section class="mb-5">
+            <h2 class="mb-4">2. Tabel Nilai / Jadwal</h2>
+            <div class="doodle-table-wrapper">
+                <table class="doodle-table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Mata Kuliah</th>
+                            <th>Hari</th>
+                            <th>Jam</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Algoritma & Struktur Data</td>
+                            <td>Senin</td>
+                            <td>08:00</td>
+                            <td><span class="doodle-badge" style="background:var(--success-green); color:black;">Hadir</span></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Pemrograman Web</td>
+                            <td>Selasa</td>
+                            <td>10:00</td>
+                            <td><span class="doodle-badge" style="background:var(--alert-yellow); color:black;">Izin</span></td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Basis Data</td>
+                            <td>Rabu</td>
+                            <td>13:00</td>
+                            <td><span class="doodle-badge">Alpha</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <hr class="scribble-line my-5">
+
+        <section class="mb-5">
+            <h2 class="mb-4">3. Form Pendaftaran</h2>
+            
+            <div class="doodle-card-wonky">
+                <form action="">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="fw-bold mb-2">Nama Lengkap</label>
+                            <input type="text" class="doodle-input" placeholder="Masukkan nama...">
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label class="fw-bold mb-2">Divisi Pilihan</label>
+                            <select class="doodle-select">
+                                <option>Pilih Divisi...</option>
+                                <option>Kominfo (Multimedia)</option>
+                                <option>Humas</option>
+                                <option>Kaderisasi</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="fw-bold mb-2">Alasan Bergabung</label>
+                            <textarea class="doodle-input" rows="4" placeholder="Ceritakan motivasimu..."></textarea>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="fw-bold mb-2 d-block">Semester</label>
+                            <label class="doodle-check-group">
+                                <input type="radio" name="smt" class="doodle-check-input" checked>
+                                <span>Semester 1 - 2</span>
+                            </label>
+                            <label class="doodle-check-group">
+                                <input type="radio" name="smt" class="doodle-check-input">
+                                <span>Semester 3 - 4</span>
+                            </label>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="fw-bold mb-2 d-block">Skill (Boleh lebih dari satu)</label>
+                            <label class="doodle-check-group">
+                                <input type="checkbox" class="doodle-check-input">
+                                <span>Desain Grafis</span>
+                            </label>
+                            <label class="doodle-check-group">
+                                <input type="checkbox" class="doodle-check-input">
+                                <span>Public Speaking</span>
+                            </label>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="fw-bold mb-2">Upload KTM</label>
+                            <div class="doodle-file-upload">
+                                <span style="font-size: 2rem;">📂</span>
+                                <p class="mb-0 fw-bold">Klik untuk upload file</p>
+                                <small class="text-muted">Format: JPG/PNG</small>
+                                <input type="file" style="position: absolute; top:0; left:0; width:100%; height:100%; opacity:0; cursor:pointer;">
+                            </div>
+                        </div>
+
+                        <div class="col-12 text-center mt-4">
+                            <button type="submit" class="doodle-btn doodle-btn-primary w-100">Kirim Formulir 🚀</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="doodle-footer">
+        <h3>Doodle UI Kit</h3>
+        <p>Created by Parhan.</p>
+        <div class="footer-links">
+            <a href="index.html">← Kembali ke Home</a>
+            <a href="components.html" style="color:var(--paper-white);">Komponen Lengkap</a>
+            <a href="pernak-pernik.html">Pernak Pernik</a>
+            <a href="komponen-lanjutan.html">komponen-lanjutan</a>
+            <a href="layout-dashboard.html">layout-dashboard</a>
+            <a href="nyasar.html">Nyasaar ini mah..</a>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

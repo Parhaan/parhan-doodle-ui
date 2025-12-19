@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Komponen Lanjutan - Doodle Kit</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="doodle-navbar">
+        <a href="index.html" class="nav-brand">Doodle<span>Kit</span></a>
+        <ul class="nav-menu">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="pernak-pernik.html" class="nav-link">Hiasan</a></li>
+            <li><a href="#" class="nav-link active">Lanjutan</a></li>
+            <li><a href="layout-dashboard.html" class="nav-link">Dashboard</a></li>
+            <li><a href="nyasar.html" class="nav-link">Nyasaaar tolong!</a></li>
+        </ul>
+    </nav>
+
+    <div class="container my-5" style="max-width: 800px;">
+        
+        <h1 class="page-title">Komponen Lanjutan</h1>
+
+        <section class="mb-5">
+            <h2 class="mb-4">1. Alerts & Notifikasi</h2>
+            
+            <div class="doodle-alert alert-success">
+                <span class="alert-close" onclick="this.parentElement.style.display='none';">&times;</span>
+                ✅ <strong>Berhasil!</strong> Data mahasiswa berhasil disimpan.
+            </div>
+
+            <div class="doodle-alert alert-warning">
+                <span class="alert-close" onclick="this.parentElement.style.display='none';">&times;</span>
+                ⚠️ <strong>Peringatan!</strong> Kuota kelas hampir penuh, sisa 2 kursi.
+            </div>
+
+            <div class="doodle-alert alert-danger">
+                <span class="alert-close" onclick="this.parentElement.style.display='none';">&times;</span>
+                ❌ <strong>Error!</strong> Kamu lupa masukin password, Pak Ketua.
+            </div>
+        </section>
+
+        <hr class="scribble-line my-5">
+
+        <section class="mb-5">
+            <h2 class="mb-4">2. Modal (Popup)</h2>
+            <p>Klik tombol di bawah buat liat efeknya.</p>
+            
+            <button class="doodle-btn doodle-btn-primary" onclick="toggleModal('demoModal')">
+                Buka Modal Konfirmasi
+            </button>
+
+            <div id="demoModal" class="doodle-modal-backdrop" onclick="toggleModal('demoModal')">
+                <div class="doodle-modal-content" onclick="event.stopPropagation()">
+                    <h2 style="margin-top:0;">Yakin mau dihapus? 😱</h2>
+                    <p>Data kenangan mantan yang dihapus tidak bisa dikembalikan lagi loh.</p>
+                    <div class="text-end mt-4">
+                        <button class="doodle-btn" onclick="toggleModal('demoModal')">Gak jadi deh</button>
+                        <button class="doodle-btn" style="background:var(--accent-pink); color:white;" onclick="alert('Dihapus!'); toggleModal('demoModal')">Hapus Aja!</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="scribble-line my-5">
+
+        <section class="mb-5">
+            <h2 class="mb-4">3. Timeline / Alur Skripsi</h2>
+            
+            <div class="doodle-card-wonky">
+                <div class="doodle-timeline">
+                    <div class="timeline-item active">
+                        <div class="timeline-dot"></div>
+                        <h4 class="m-0">Pengajuan Judul</h4>
+                        <p class="text-muted small">12 Januari 2025 - <span class="doodle-badge" style="background:var(--success-green); color:black;">Disetujui</span></p>
+                        <p>Judul: "Analisis Kucing Chibi menggunakan AI"</p>
+                    </div>
+
+                    <div class="timeline-item active">
+                        <div class="timeline-dot"></div>
+                        <h4 class="m-0">Seminar Proposal</h4>
+                        <p class="text-muted small">20 Februari 2025</p>
+                        <p>Revisi dikit di bagian latar belakang.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <h4 class="m-0">Sidang Akhir</h4>
+                        <p class="text-muted small">Coming Soon...</p>
+                        <p>Doakan lancar ya!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="scribble-line my-5">
+
+        <section class="mb-5">
+            <div class="row">
+                <div class="col-md-6 text-center">
+                    <h3>Loading Spinner</h3>
+                    <p>Putar-putar garis putus-putus.</p>
+                    <div class="d-flex justify-content-center">
+                        <div class="doodle-spinner"></div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 text-center">
+                    <h3>Pagination</h3>
+                    <p>Navigasi halaman.</p>
+                    <div class="d-flex justify-content-center gap-2 mt-3">
+                        <a href="#" class="doodle-btn" style="padding: 8px 15px;">&laquo;</a>
+                        <a href="#" class="doodle-btn doodle-btn-primary" style="padding: 8px 15px;">1</a>
+                        <a href="#" class="doodle-btn" style="padding: 8px 15px;">2</a>
+                        <a href="#" class="doodle-btn" style="padding: 8px 15px;">3</a>
+                        <a href="#" class="doodle-btn" style="padding: 8px 15px;">&raquo;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        function toggleModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal.style.display === 'flex') {
+                modal.style.display = 'none';
+            } else {
+                modal.style.display = 'flex';
+            }
+        }
+    </script>
+
+</body>
+</html>
